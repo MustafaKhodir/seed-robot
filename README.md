@@ -135,7 +135,7 @@ The source code is private. Selected parts are available to employers for techni
 
 **Full demo.** The 99 second demo video from the end of the project: manual navigation, autonomous navigation in simulation and in real life, the 3D printed parts and the electronics. Real footage, with labels for what is on screen.
 
-https://github.com/user-attachments/assets/9919402b-d4b8-447d-9fb2-1862257839c1
+https://github.com/user-attachments/assets/cc588d37-fbc5-4079-bc89-ed60f73979b0
 
 **Obstacle avoidance on the real TurtleBot.** The node driving the robot on its own past cardboard tubes, played at 2x.
 
