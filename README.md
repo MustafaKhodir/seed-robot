@@ -122,12 +122,12 @@ The source code is private. Selected parts are available to employers for techni
 
 ## What's in this repo
 
-- `outline/` outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
-- `media/photos/` photos of the build.
-- `media/cad/` the seed pot as an STL file.
-- `media/figures/` the circuit, the pot volume, the navigation sketches, the simulation and the LED readings.
-- `docs/` my research notes on ROS2, Arduino, IMUs, conical shapes and farming methods.
-- `media/demo/` the demo recordings, GIFs to watch here and one MP4 with captions.
+- `outline/`: outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
+- `media/photos/`: photos of the build.
+- `media/cad/`: the seed pot as an STL file.
+- `media/figures/`: the circuit, the pot volume, the navigation sketches, the simulation and the LED readings.
+- `docs/`: my research notes on ROS2, Arduino, IMUs, conical shapes and farming methods.
+- `media/demo/`: the demo recordings, GIFs to watch here and one MP4 with captions.
 
 ## Demo
 
