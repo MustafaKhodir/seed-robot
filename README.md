@@ -94,7 +94,7 @@ One thing changed from my first design. I started with two servos and six LEDs, 
 
 *Final build: one servo, three LEDs and the MPU6050, drawn from the pins in robot_status_lights.ino.*
 
-I ran the LEDs without series resistors during testing, because 220 ohm resistors made them too dim to see across the lab. For a permanent build I would pick series resistors from the LED's forward voltage and rated current and the Arduino pin limit.
+For the demo I ran the LEDs without resistors, because 220 ohm made them too dim to see across the lab. The proper fix is a smaller resistor, around 150 ohm, which keeps each LED near its rated 20 mA and within the Arduino pin limit.
 
 ![First circuit design in TinkerCAD, with two servos and six LEDs](media/figures/circuit-tinkercad.png)
 
