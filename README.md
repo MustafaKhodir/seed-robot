@@ -8,7 +8,7 @@ A small autonomous robot that drives around a field, avoids obstacles with a las
 
 The robot has three parts that work at the same time.
 
-- It drives forward on its own and uses the 360 degree laser distance sensor to spot anything closer than 0.2 m. If something is in the way it stops, turns on the spot away from the nearer obstacle until the path is clear, then carries on. It can also be driven by hand from the keyboard.
+- It drives forward on its own and checks three readings from its 360 degree laser scanner, straight ahead and 30 degrees either side. If any of them is closer than 0.2 m it stops, turns on the spot away from the nearer obstacle until the path is clear, then carries on. It can also be driven by hand from the keyboard.
 - A servo inside the seed pot opens a gate to 65 degrees for 300 ms so a few seeds fall out, then closes it for 1.7 s. That gives one drop every 2 seconds.
 - An IMU on the Arduino senses when the robot speeds up forwards or backwards. A green LED comes on when it accelerates forwards, a red LED when it accelerates backwards or brakes, and a yellow LED blinks every half second the whole time so people nearby know the robot is active.
 
@@ -75,7 +75,7 @@ The TurtleBot3 Burger runs ROS2. My node subscribes to the laser scan and odomet
 - Three laser readings are checked each cycle: straight ahead, and 30 degrees off to each side. Each beam is found from the scan's own angle_min and angle_increment, so the node works whatever resolution the scanner runs at.
 - If any of the three is under 0.2 m the robot stops moving forward and turns on the spot away from the nearer obstacle: right if it is on the left, left if it is on the right. It turns at 0.7 rad/s for a side obstacle and 0.5 rad/s for one straight ahead, where it turns away from whichever side reads closer. Otherwise it drives forward at 0.05 m/s.
 - A beam with nothing inside the scanner's maximum range counts as clear, so open space ahead never stops the robot. Readings that are NaN or below the minimum range are ignored. If the straight ahead reading is unusable, the robot never drives forward but turns slowly on the spot until it gets a valid reading, and if all three are unusable it stays stopped until good readings come in.
-- Safe stop: if no new laser scan has arrived for one second, the robot stops and waits until scans come back, so it never drives blind.
+- Safe stop: if no new laser scan arrives for one second, the node commands the robot to stop until fresh readings come in.
 - The odometry comes from the wheel encoders, which give 4096 pulses per turn, so each pulse is 0.088 degrees of wheel movement.
 
 The node also has a PID controller class (gains 1.0, 0.1 and 0.01). It is only called when the path ahead is clear, and its output was not used in the tested runs, so the forward speed was fixed.
