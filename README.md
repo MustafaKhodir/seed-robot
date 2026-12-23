@@ -114,7 +114,7 @@ The pot is two shapes joined together: a box on top, 70 by 55 by 32.5 mm, and a 
 
 ### What I learned from testing
 
-Odometry error got worse every time the robot rotated, and the encoders picked up some error from the floor surface. The laser scanner avoidance worked without any collisions in the runs I did. The things I would add next are a random walk so the robot covers a whole field instead of looping the same route, a Kalman filter on the odometry, and a docking station that refills the pot.
+Odometry error got worse every time the robot rotated. Wheel slip on the floor is the likely cause, because the encoders count wheel turns and cannot see slip. The laser scanner avoidance worked without any collisions in the runs I did. The things I would add next are a random walk so the robot covers a whole field instead of looping the same route, a Kalman filter on the odometry, and a docking station that refills the pot.
 
 ## Source code
 
@@ -126,7 +126,7 @@ The source code is private. Selected parts are available to employers for techni
 - `media/photos/`: photos of the build.
 - `media/cad/`: the seed pot as an STL file.
 - `media/figures/`: the circuit, the pot volume, the navigation sketches, the simulation and the LED readings.
-- `docs/`: my research notes on ROS2, Arduino, IMUs, conical shapes and farming methods.
+- `docs/`: my early research notes on ROS2, Arduino, IMUs, conical shapes and farming methods, and my first Arduino plan. The final build changed from that plan: it uses a servo and three single LEDs.
 - `media/demo/`: the demo recordings, GIFs to watch here and one MP4 with captions.
 
 ## Demo
